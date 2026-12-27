@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "author": "全栈开发",
+  "editor": "wokwi",
+  "dependencies": {
+    "chip-l298n": "github:drf5n/Wokwi-Chip-L298N@1.0.5"
+  },
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 180, "left": 60, "attrs": {} },
+    { "type": "chip-l298n", "id": "driver1", "top": 150, "left": 640, "attrs": { "Vs": "12" } },
+    { "type": "wokwi-hc-sr04", "id": "sonar", "top": -340, "left": 100, "attrs": { "distance": "150" } },
+    { "type": "wokwi-servo", "id": "servo1", "top": -200, "left": 100, "attrs": { "horn": "single" } },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -300, "left": 640,
+      "attrs": { "pins": "i2c", "background": "blue", "color": "white" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 520, "left": 60, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-led", "id": "lf", "top": 420, "left": 620,
+      "attrs": { "color": "green", "label": "L-FWD" } },
+    { "type": "wokwi-led", "id": "lr", "top": 490, "left": 620,
+      "attrs": { "color": "red", "label": "L-REV" } },
+    { "type": "wokwi-led", "id": "rf", "top": 420, "left": 800,
+      "attrs": { "color": "green", "label": "R-FWD" } },
+    { "type": "wokwi-led", "id": "rr", "top": 490, "left": 800,
+      "attrs": { "color": "red", "label": "R-REV" } },
+    { "type": "wokwi-resistor", "id": "rlf", "top": 600, "left": 600, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rlr", "top": 680, "left": 600, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rrf", "top": 600, "left": 780, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rrr", "top": 680, "left": 780, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    ["uno:5V", "lcd1:VCC", "red", []],
+    ["uno:GND.1", "lcd1:GND", "black", []],
+    ["lcd1:SDA", "uno:A4", "cyan", []],
+    ["lcd1:SCL", "uno:A5", "cyan", []],
+
+    ["uno:5V", "servo1:V+", "red", []],
+    ["uno:GND.1", "servo1:GND", "black", []],
+    ["servo1:PWM", "uno:10", "orange", []],
+
+    ["uno:5V", "sonar:VCC", "red", []],
+    ["uno:GND.2", "sonar:GND", "black", []],
+    ["sonar:TRIG", "uno:2", "purple", []],
+    ["sonar:ECHO", "uno:3", "purple", []],
+
+    ["uno:5V", "driver1:5V", "red", []],
+    ["uno:GND.2", "driver1:GND", "black", []],
+    ["driver1:EN A", "uno:5", "yellow", []],
+    ["driver1:IN1", "uno:4", "orange", []],
+    ["driver1:IN2", "uno:7", "orange", []],
+    ["driver1:EN B", "uno:6", "yellow", []],
+    ["driver1:IN3", "uno:8", "orange", []],
+    ["driver1:IN4", "uno:A0", "orange", []],
+
+    ["driver1:OUT1", "rlf:1", "green", []],
+    ["driver1:OUT2", "rlr:1", "red", []],
+    ["driver1:OUT3", "rrf:1", "green", []],
+    ["driver1:OUT4", "rrr:1", "red", []],
+    ["rlf:2", "lf:A", "green", []],
+    ["rlr:2", "lr:A", "red", []],
+    ["rrf:2", "rf:A", "green", []],
+    ["rrr:2", "rr:A", "red", []],
+    ["lf:C", "uno:GND.1", "black", []],
+    ["lr:C", "uno:GND.1", "black", []],
+    ["rf:C", "uno:GND.1", "black", []],
+    ["rr:C", "uno:GND.1", "black", []],
+
+    ["bz1:2", "uno:9", "gold", []],
+    ["bz1:1", "uno:GND.3", "black", []]
+  ]
+}
